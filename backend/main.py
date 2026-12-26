@@ -61,6 +61,7 @@ async def legacy_profile():
     return RedirectResponse(url="/foydalanuvchilar/profile.html", status_code=302)
 
 
+app.mount("/js", StaticFiles(directory=FRONTEND_DIR / "js"), name="js")
 app.mount("/frontend", StaticFiles(directory=FRONTEND_DIR), name="frontend")
 
 

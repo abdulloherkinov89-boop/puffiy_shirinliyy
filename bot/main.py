@@ -16,16 +16,11 @@ from bot.keyboard.inline import create_inline_keyboard
 
 
 def get_web_app_url() -> str:
-    web_app_url = os.getenv(
-        "WEB_APP_URL", "https://puffy-mini-app-web-production.up.railway.app/"
-    ).strip()
-    if not web_app_url:
-        railway_domain = os.getenv("RAILWAY_PUBLIC_DOMAIN", "").strip()
-        if railway_domain:
-            web_app_url = f"https://{railway_domain}"
-    if not web_app_url.startswith("https://puffy-mini-app-web-production.up.railway.app/"):
+    web_app_url = os.getenv("WEB_APP_URL", "").strip()
+    parsed_url = urlsplit(web_app_url)
+    if parsed_url.scheme != "https" or not parsed_url.netloc:
         raise RuntimeError(
-            "WEB_APP_URL ni Railway domeningizning https:// manzili bilan sozlang"
+            "WEB_APP_URL ni ommaviy HTTPS frontend manzili bilan sozlang"
         )
     return web_app_url
 

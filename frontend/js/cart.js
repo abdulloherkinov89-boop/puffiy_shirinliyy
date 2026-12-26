@@ -132,7 +132,7 @@
     if (!entries.length) {
       var empty = document.createElement("div");
       empty.className = "empty-cart";
-      empty.innerHTML = '<div class="empty-cart-icon" aria-hidden="true"><span class="bag"><span class="bag-heart">♥</span></span></div><b>Savatingiz hozircha bo\'sh</b><small>Sevimli mahsulotlarni menyudan qo\'shing.</small><a href="/foydalanuvchilar/home.html">Menyuga o\'tish</a>';
+      empty.innerHTML = '<div class="empty-cart-icon" aria-hidden="true"><span class="bag"><span class="bag-heart">♥</span></span></div><b>Savatingiz hozircha bo\'sh</b><small>Sevimli mahsulotlarni menyudan qo\'shing.</small><a href="home.html">Menyuga o\'tish</a>';
       itemsNode.appendChild(empty);
     }
 
