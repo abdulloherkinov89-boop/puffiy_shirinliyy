@@ -23,7 +23,7 @@
 
   function appendProductImage(container, product) {
     if (!product.image_url) {
-      container.textContent = "🍔";
+      container.textContent = "Wirinly";
       return;
     }
 
@@ -36,7 +36,7 @@
         productId: product.id,
         productName: product.name
       });
-      image.replaceWith(document.createTextNode("🍔"));
+      image.replaceWith(document.createTextNode("Wirinly"));
     };
     container.appendChild(image);
   }
@@ -170,7 +170,7 @@
         event.preventDefault();
         var section = document.getElementById(sectionId);
         window.scrollTo({
-          top: section.getBoundingClientRect().top + window.scrollY - 112,
+          top: section.getBoundingClientRect().top + window.scrollY - 124,
           behavior: "smooth"
         });
         categoriesNode.querySelectorAll(".cat").forEach(function (item) {

@@ -15,8 +15,10 @@
 
   function showStatus(message, isError) {
     statusNode.textContent = message;
-    statusNode.className = "rounded-2xl px-4 py-3 text-sm " +
-      (isError ? "bg-red-50 text-red-700" : "bg-green-50 text-green-700");
+    statusNode.className = "rounded-2xl px-4 py-3 text-sm border " +
+      (isError
+        ? "bg-red-950/60 border-red-500/40 text-red-200"
+        : "bg-emerald-950/60 border-emerald-500/40 text-emerald-200");
     statusNode.classList.remove("hidden");
   }
 
@@ -40,8 +42,7 @@
     var allButton = document.createElement("button");
     allButton.type = "button";
     allButton.textContent = "Hammasi";
-    allButton.className = "shrink-0 rounded-full px-4 py-2 text-xs font-bold " +
-      (selectedCategory === "all" ? "bg-[#f7edd4] text-[#9a6715]" : "bg-zinc-100 text-zinc-600");
+    allButton.className = "adm-pill" + (selectedCategory === "all" ? " on" : "");
     allButton.addEventListener("click", function () {
       selectedCategory = "all";
       renderCategories();
@@ -53,8 +54,7 @@
       var button = document.createElement("button");
       button.type = "button";
       button.textContent = category.name;
-      button.className = "shrink-0 rounded-full px-4 py-2 text-xs font-bold " +
-        (selectedCategory === category.id ? "bg-[#f7edd4] text-[#9a6715]" : "bg-zinc-100 text-zinc-600");
+      button.className = "adm-pill" + (selectedCategory === category.id ? " on" : "");
       button.addEventListener("click", function () {
         selectedCategory = category.id;
         renderCategories();
@@ -75,7 +75,8 @@
 
     if (!visibleProducts.length) {
       var empty = document.createElement("p");
-      empty.className = "rounded-2xl bg-[#f4f4f5] p-5 text-center text-sm text-zinc-500";
+      empty.className = "adm-card text-center text-sm";
+      empty.style.color = "var(--mut)";
       empty.textContent = currentProducts.length ? "Bu bo‘limda mos mahsulot yo‘q." : "Hozircha mahsulot qo‘shilmagan.";
       productList.appendChild(empty);
       return;
@@ -83,29 +84,35 @@
 
     visibleProducts.forEach(function (product) {
       var card = document.createElement("article");
-      card.className = "flex items-center justify-between gap-3 rounded-2xl bg-[#f4f4f5] p-4";
+      card.className = "adm-card flex items-center justify-between gap-3";
       var info = document.createElement("div");
       info.className = "flex min-w-0 items-center gap-3.5";
       var image = document.createElement("img");
-      image.className = "h-14 w-14 shrink-0 rounded-xl bg-white object-cover";
+      image.className = "h-14 w-14 shrink-0 rounded-xl object-cover";
+      image.style.background = "#24171c";
       image.src = product.image_url;
       image.alt = product.name;
       image.onerror = function () {
-        image.replaceWith(Object.assign(document.createElement("div"), {
-          className: "flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-white text-xs text-zinc-400",
-          textContent: "Rasm"
-        }));
+        var placeholder = document.createElement("div");
+        placeholder.className = "flex h-14 w-14 shrink-0 items-center justify-center rounded-xl text-xs";
+        placeholder.style.background = "#24171c";
+        placeholder.style.color = "#a9939a";
+        placeholder.textContent = "Rasm";
+        image.replaceWith(placeholder);
       };
       var details = document.createElement("div");
       details.className = "min-w-0";
       var name = document.createElement("h3");
       name.className = "truncate text-sm font-bold";
+      name.style.color = "#faf5f6";
       name.textContent = product.name;
       var category = document.createElement("p");
-      category.className = "mt-0.5 text-xs text-zinc-500";
+      category.className = "mt-0.5 text-xs";
+      category.style.color = "#a9939a";
       category.textContent = product.category_name;
       var price = document.createElement("p");
-      price.className = "mt-1 text-sm font-extrabold text-[#e11d2a]";
+      price.className = "mt-1 text-sm font-extrabold";
+      price.style.color = "#f0d08a";
       price.textContent = Number(product.price).toLocaleString("uz-UZ") + " so‘m";
       details.append(name, category, price);
       info.append(image, details);

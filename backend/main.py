@@ -67,7 +67,7 @@ app.mount("/frontend", StaticFiles(directory=FRONTEND_DIR), name="frontend")
 
 @app.get("/")
 async def home():
-    return FileResponse(FRONTEND_HOME)
+    return RedirectResponse(url="/foydalanuvchilar/home.html", status_code=302)
 
 
 @app.get("/admin")

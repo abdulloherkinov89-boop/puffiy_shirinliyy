@@ -122,7 +122,23 @@
     return Number(value || 0).toLocaleString("uz-UZ") + " so'm";
   }
 
+  function updateNavBadge() {
+    var badge = document.getElementById("nav-cart-badge");
+    if (!badge) return;
+    var count = Object.values(readCart()).reduce(function (sum, entry) {
+      return sum + (Number(entry && entry.quantity) || 0);
+    }, 0);
+    if (count > 0) {
+      badge.textContent = count > 99 ? "99+" : String(count);
+      badge.hidden = false;
+    } else {
+      badge.textContent = "0";
+      badge.hidden = true;
+    }
+  }
+
   function renderCart() {
+    updateNavBadge();
     var itemsNode = document.getElementById("cart-items");
     if (!itemsNode) return;
     var entries = Object.values(readCart());
@@ -132,7 +148,7 @@
     if (!entries.length) {
       var empty = document.createElement("div");
       empty.className = "empty-cart";
-      empty.innerHTML = '<div class="empty-cart-icon" aria-hidden="true"><span class="bag"><span class="bag-heart">♥</span></span></div><b>Savatingiz hozircha bo\'sh</b><small>Sevimli mahsulotlarni menyudan qo\'shing.</small><a href="home.html">Menyuga o\'tish</a>';
+      empty.innerHTML = '<div class="empty-cart-icon" aria-hidden="true"><span class="bag"><span class="bag-heart"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 20.5s-7-4.4-9.2-8.5C1.3 9.2 2.9 5.5 6.8 5.5c2 0 3.7 1.1 5.2 2.9 1.5-1.8 3.2-2.9 5.2-2.9 3.9 0 5.5 3.7 4 6.5-2.2 4.1-9.2 8.5-9.2 8.5z"/></svg></span></span></div><b>Savatingiz hozircha bo\'sh</b><small>Sevimli muss art desertlarni menyudan qo\'shing.</small><a href="home.html">Menyuga o\'tish</a>';
       itemsNode.appendChild(empty);
     }
 
@@ -149,11 +165,11 @@
         image.src = product.image_url;
         image.alt = product.name;
         image.onerror = function () {
-          image.replaceWith(document.createTextNode("🍔"));
+          image.replaceWith(document.createTextNode("Wirinly"));
         };
         picture.appendChild(image);
       } else {
-        picture.textContent = "🍔";
+        picture.textContent = "Wirinly";
       }
       var info = document.createElement("div");
       info.className = "i";
